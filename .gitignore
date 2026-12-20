@@ -1,0 +1,5 @@
+/target/
+/dist/
+/web-ext-artifacts/
+/node_modules/
+.env

@@ -1,0 +1,7 @@
+{
+  "name": "os.conchy.firefox",
+  "description": "Conchy desktop palette and wallpaper",
+  "path": "/usr/bin/conchy-firefox",
+  "type": "stdio",
+  "allowed_extensions": ["firefox@conchy.os"]
+}

@@ -1,0 +1,12 @@
+name: Check Firefox integration
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make check
+      - run: make xpi
+      - run: npx --yes web-ext@8 lint --source-dir extension
