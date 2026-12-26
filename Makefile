@@ -14,6 +14,7 @@ check:
 	cargo test --locked
 	node --check extension/background.js
 	node --check extension/tab.js
+	jq -e '.chrome_url_overrides.newtab == "tab.html" and .chrome_settings_overrides.homepage == .chrome_url_overrides.newtab' extension/manifest.json
 
 .PHONY: install-user
 install-user: host

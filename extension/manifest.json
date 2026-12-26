@@ -1,8 +1,8 @@
 {
   "manifest_version": 2,
   "name": "Conchy",
-  "description": "Follow Conchy OS colors and use the desktop wallpaper on new tabs.",
-  "version": "2026.12.21",
+  "description": "Follow Conchy OS colors and use the desktop wallpaper on the homepage and new tabs.",
+  "version": "2026.12.26",
   "browser_specific_settings": {
     "gecko": {
       "id": "firefox@conchy.os",
@@ -13,5 +13,6 @@
   "permissions": ["theme", "nativeMessaging", "storage"],
   "background": { "scripts": ["background.js"], "persistent": true },
   "chrome_url_overrides": { "newtab": "tab.html" },
+  "chrome_settings_overrides": { "homepage": "tab.html" },
   "content_security_policy": "default-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'"
 }

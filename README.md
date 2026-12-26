@@ -1,6 +1,6 @@
 # Conchy for Firefox
 
-A local new tab and live Firefox theme for Conchy OS. Open tabs follow desktop changes. The address bar remains the only search box.
+A local homepage, new tab and live Firefox theme for Conchy OS. Both the homepage and new tab use the same bundled `tab.html`. Open tabs follow desktop changes. The address bar remains the only search box.
 
 The bottom-right control opens preferences for Russian or English, time of day greetings, an optional name, seconds, wallpaper visibility and clock position. Preferences are stored in the local Firefox profile. There is no weather service, IP lookup, browsing history access or external data collection.
 
@@ -23,7 +23,9 @@ For local testing use a separate Firefox profile. In about:debugging, select Thi
 
 Submit dist/conchy-unsigned.xpi to Mozilla for [unlisted signing](https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/). Use a new date-based manifest version for each submission. Distribute the resulting signed XPI. The signed artifact is separate from the native host. Firefox release requires signing.
 
-In the destination profile select the built-in system theme, disable Tabliss, then install the signed XPI and accept its new tab change. The Conchy Shell fallback stylesheet should be scoped to :root:not([theme-effective-id="firefox@conchy.os"]). On older manually themed profiles, back up chrome/userChrome.css and remove only the imports of conchy-userChrome.css and firefox-controls.css if those styles force static colors. Restart Firefox once after editing chrome files. Disable the extension and restore the imports and Tabliss to roll back.
+In the destination profile select the built-in system theme, disable Tabliss, then install the signed XPI and accept its homepage and new tab changes. Verify a cold start, a new window and a new tab separately. Firefox can restore previous windows on startup if the user has chosen session restore. Keep that preference intact.
+
+The Conchy Shell fallback stylesheet should be scoped to :root:not([theme-effective-id="firefox@conchy.os"]). On older manually themed profiles, back up chrome/userChrome.css and remove only the imports of conchy-userChrome.css and firefox-controls.css if those styles force static colors. Restart Firefox once after editing chrome files. Disable the extension and restore the imports and Tabliss to roll back.
 
 ## Data flow
 
